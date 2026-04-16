@@ -1,0 +1,27 @@
+name: Playwright Tests
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Repo'yu çek
+        uses: actions/checkout@v4
+
+      - name: Node kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Bağımlılıkları yükle
+        run: npm install
+
+      - name: Playwright kur
+        run: npx playwright install --with-deps
+
+      - name: Testleri çalıştır
+        run: npx playwright test
